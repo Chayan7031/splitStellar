@@ -1,194 +1,49 @@
-﻿cargo :     Checking expense_split v0.1.0 (C:\User
-s\chaya\OneDrive\Desktop\coding\steller\expenseSpl
-iting\contracts\expense_split)
+﻿cargo : warning: unused import: `Symbol`
 At line:1 char:1
-+ cargo check -p expense_split --tests 2>&1 | 
-Out-File -FilePath check_ ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (     
-   Checking ex...\expense_split):String) [], Rem  
-  oteException
++ cargo check -p expense_split 2>&1 | Out-File 
+-FilePath check_err_utf8 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warn 
+   ing: unused import: `Symbol`:String) [], Remo  
+  teException
     + FullyQualifiedErrorId : NativeCommandError
  
-warning: unused imports: `Map`, `Symbol`, and 
-`symbol_short`
- --> contracts\expense_split\src\lib.rs:2:71
+ --> contracts\expense_split\src\lib.rs:4:13
   |
-2 | use soroban_sdk::{contract, contractimpl, 
-contracttype, Address, Env, Map, String, Vec, 
-symbol_short, Symbol};
-  |                                               
-                        ^^^               
-^^^^^^^^^^^^  ^^^^^^
+4 |     String, Symbol, Vec,
+  |             ^^^^^^
   |
   = note: `#[warn(unused_imports)]` (part of 
 `#[warn(unused)]`) on by default
 
 warning: use of deprecated method 
-`soroban_sdk::Env::register_contract`: use 
-`register`
- --> contracts\expense_split\src\test.rs:8:27
-  |
-8 |     let contract_id = 
-env.register_contract(None, ExpenseSplitContract);
-  |                           ^^^^^^^^^^^^^^^^^
-  |
-  = note: `#[warn(deprecated)]` on by default
+`soroban_sdk::events::Events::publish`: use the 
+#[contractevent] macro on a contract event type
+  --> contracts\expense_split\src\lib.rs:57:22
+   |
+57 |         env.events().publish(
+   |                      ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
 
-warning: use of deprecated associated function 
-`soroban_sdk::String::from_slice`: use from_str
-  --> contracts\expense_split\src\test.rs:20:31
-   |
-20 |     let desc_dinner = 
-String::from_slice(&env, b"Dinner");
-   |                               ^^^^^^^^^^
+warning: use of deprecated method 
+`soroban_sdk::events::Events::publish`: use the 
+#[contractevent] macro on a contract event type
+   --> contracts\expense_split\src\lib.rs:110:22
+    |
+110 |         env.events().publish(
+    |                      ^^^^^^^
 
-error[E0308]: mismatched types
-   --> contracts\expense_split\src\test.rs:20:48
+warning: use of deprecated method 
+`soroban_sdk::events::Events::publish`: use the 
+#[contractevent] macro on a contract event type
+   --> contracts\expense_split\src\lib.rs:146:22
     |
- 20 |     let desc_dinner = 
-String::from_slice(&env, b"Dinner");
-    |                       ------------------    
-   ^^^^^^^^^ expected `&str`, found `&[u8; 6]`
-    |                       |
-    |                       arguments to this 
-function are incorrect
-    |
-    = note: expected reference `&str`
-               found reference `&'static [u8; 6]`
-note: associated function defined here
-   --> C:\Users\chaya\.cargo\registry\src\index.cr
-ates.io-1949cf8c6b5b557f\soroban-sdk-25.3.0\src\st
-ring.rs:247:12
-    |
-247 |     pub fn from_slice(env: &Env, slice: 
-&str) -> String {
-    |            ^^^^^^^^^^
-help: consider removing the leading `b`
-    |
- 20 -     let desc_dinner = 
-String::from_slice(&env, b"Dinner");
- 20 +     let desc_dinner = 
-String::from_slice(&env, "Dinner");
-    |
+146 |         env.events().publish(
+    |                      ^^^^^^^
 
-error[E0308]: mismatched types
-  --> contracts\expense_split\src\test.rs:21:35
-   |
-21 |     client.add_expense(&group_id, 300i128, 
-&user1, &desc_dinner);
-   |            -----------            ^^^^^^^ 
-expected `&i128`, found `i128`
-   |            |
-   |            arguments to this method are 
-incorrect
-   |
-note: method defined here
-  --> contracts\expense_split\src\lib.rs:41:12
-   |
-41 |     pub fn add_expense(
-   |            ^^^^^^^^^^^
-...
-44 |         amount: i128,
-   |         ------------
-help: consider borrowing here
-   |
-21 |     client.add_expense(&group_id, &300i128, 
-&user1, &desc_dinner);
-   |                                   +
-
-warning: use of deprecated associated function 
-`soroban_sdk::String::from_slice`: use from_str
-  --> contracts\expense_split\src\test.rs:29:30
-   |
-29 |     let desc_lunch = 
-String::from_slice(&env, b"Lunch");
-   |                              ^^^^^^^^^^
-
-error[E0308]: mismatched types
-   --> contracts\expense_split\src\test.rs:29:47
-    |
- 29 |     let desc_lunch = 
-String::from_slice(&env, b"Lunch");
-    |                      ------------------     
-  ^^^^^^^^ expected `&str`, found `&[u8; 5]`
-    |                      |
-    |                      arguments to this 
-function are incorrect
-    |
-    = note: expected reference `&str`
-               found reference `&'static [u8; 5]`
-note: associated function defined here
-   --> C:\Users\chaya\.cargo\registry\src\index.cr
-ates.io-1949cf8c6b5b557f\soroban-sdk-25.3.0\src\st
-ring.rs:247:12
-    |
-247 |     pub fn from_slice(env: &Env, slice: 
-&str) -> String {
-    |            ^^^^^^^^^^
-help: consider removing the leading `b`
-    |
- 29 -     let desc_lunch = 
-String::from_slice(&env, b"Lunch");
- 29 +     let desc_lunch = 
-String::from_slice(&env, "Lunch");
-    |
-
-error[E0308]: mismatched types
-  --> contracts\expense_split\src\test.rs:30:35
-   |
-30 |     client.add_expense(&group_id, 300i128, 
-&user2, &desc_lunch);
-   |            -----------            ^^^^^^^ 
-expected `&i128`, found `i128`
-   |            |
-   |            arguments to this method are 
-incorrect
-   |
-note: method defined here
-  --> contracts\expense_split\src\lib.rs:41:12
-   |
-41 |     pub fn add_expense(
-   |            ^^^^^^^^^^^
-...
-44 |         amount: i128,
-   |         ------------
-help: consider borrowing here
-   |
-30 |     client.add_expense(&group_id, &300i128, 
-&user2, &desc_lunch);
-   |                                   +
-
-error[E0308]: mismatched types
-  --> contracts\expense_split\src\test.rs:39:51
-   |
-39 |     client.settle_debt(&group_id, &user3, 
-&user1, 50i128);
-   |            -----------                       
-     ^^^^^^ expected `&i128`, found `i128`
-   |            |
-   |            arguments to this method are 
-incorrect
-   |
-note: method defined here
-  --> contracts\expense_split\src\lib.rs:87:12
-   |
-87 |     pub fn settle_debt(env: Env, group_id: 
-u32, debtor: Address, creditor: Address, amount: 
-i128) {
-   |            ^^^^^^^^^^^                       
-                                       
-------------
-help: consider borrowing here
-   |
-39 |     client.settle_debt(&group_id, &user3, 
-&user1, &50i128);
-   |                                              
-     +
-
-For more information about this error, try `rustc 
---explain E0308`.
-warning: `expense_split` (lib test) generated 4 
-warnings
-error: could not compile `expense_split` (lib 
-test) due to 5 previous errors; 4 warnings emitted
+warning: `expense_split` (lib) generated 4 
+warnings (run `cargo fix --lib -p expense_split` 
+to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + 
+debuginfo] target(s) in 0.26s

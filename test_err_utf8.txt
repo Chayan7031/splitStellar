@@ -1,0 +1,119 @@
+﻿cargo :    Compiling expense_split v0.1.0 (C:\User
+s\chaya\OneDrive\Desktop\coding\steller\expenseSpl
+iting\contracts\expense_split)
+At line:1 char:1
++ cargo test -p expense_split 2>&1 | Out-File 
+-FilePath test_err_utf8.t ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (   C 
+   ompiling ex...\expense_split):String) [], Rem  
+  oteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+error: custom attribute panicked
+  --> contracts\expense_split\src\lib.rs:22:1
+   |
+22 | #[contractevent]
+   | ^^^^^^^^^^^^^^^^
+   |
+   = help: message: darling::error::Accumulator 
+dropped without being finished
+
+error[E0433]: failed to resolve: use of 
+undeclared type `Event`
+  --> contracts\expense_split\src\lib.rs:67:13
+   |
+67 |             Event::GroupCreated(count, name, 
+members),
+   |             ^^^^^ use of undeclared type 
+`Event`
+   |
+help: consider importing this trait
+   |
+ 2 + use soroban_sdk::Event;
+   |
+
+error[E0433]: failed to resolve: use of 
+undeclared type `Event`
+   --> contracts\expense_split\src\lib.rs:120:13
+    |
+120 |             Event::ExpenseAdded(group_id, 
+payer, amount, description),
+    |             ^^^^^ use of undeclared type 
+`Event`
+    |
+help: consider importing this trait
+    |
+  2 + use soroban_sdk::Event;
+    |
+
+error[E0433]: failed to resolve: use of 
+undeclared type `Event`
+   --> contracts\expense_split\src\lib.rs:156:13
+    |
+156 |             Event::DebtSettled(group_id, 
+debtor, creditor, amount),
+    |             ^^^^^ use of undeclared type 
+`Event`
+    |
+help: consider importing this trait
+    |
+  2 + use soroban_sdk::Event;
+    |
+
+warning: use of deprecated method 
+`soroban_sdk::events::Events::publish`: use the 
+#[contractevent] macro on a contract event type
+  --> contracts\expense_split\src\lib.rs:65:22
+   |
+65 |         env.events().publish(
+   |                      ^^^^^^^
+   |
+   = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated method 
+`soroban_sdk::events::Events::publish`: use the 
+#[contractevent] macro on a contract event type
+   --> contracts\expense_split\src\lib.rs:118:22
+    |
+118 |         env.events().publish(
+    |                      ^^^^^^^
+
+warning: use of deprecated method 
+`soroban_sdk::events::Events::publish`: use the 
+#[contractevent] macro on a contract event type
+   --> contracts\expense_split\src\lib.rs:154:22
+    |
+154 |         env.events().publish(
+    |                      ^^^^^^^
+
+warning: use of deprecated method 
+`soroban_sdk::Env::register_contract`: use 
+`register`
+ --> contracts\expense_split\src\test.rs:8:27
+  |
+8 |     let contract_id = 
+env.register_contract(None, ExpenseSplitContract);
+  |                           ^^^^^^^^^^^^^^^^^
+
+warning: use of deprecated method 
+`soroban_sdk::Env::register_contract`: use 
+`register`
+  --> contracts\expense_split\src\test.rs:47:27
+   |
+47 |     let contract_id = 
+env.register_contract(None, ExpenseSplitContract);
+   |                           ^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc 
+--explain E0433`.
+warning: `expense_split` (lib) generated 3 
+warnings (3 duplicates)
+error: could not compile `expense_split` (lib) 
+due to 4 previous errors; 3 warnings emitted
+warning: build failed, waiting for other jobs to 
+finish...
+warning: `expense_split` (lib test) generated 5 
+warnings
+error: could not compile `expense_split` (lib 
+test) due to 4 previous errors; 5 warnings emitted

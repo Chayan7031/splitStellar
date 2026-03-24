@@ -39,3 +39,22 @@ fn test_expense_split() {
     client.settle_debt(&group_id, &user3, &user1, &50i128);
     assert_eq!(client.get_balance(&group_id, &user3, &user1), 50i128);
 }
+
+#[test]
+#[should_panic(expected = "HostError: Error(Contract, #4)")]
+fn test_not_member_cannot_add_expense() {
+    let env = Env::default();
+    let contract_id = env.register_contract(None, ExpenseSplitContract);
+    let client = ExpenseSplitContractClient::new(&env, &contract_id);
+
+    let user1 = Address::generate(&env);
+    let user2 = Address::generate(&env);
+    let intruder = Address::generate(&env);
+
+    let members = Vec::from_array(&env, [user1.clone(), user2.clone()]);
+    let group_id = client.create_group(&String::from_str(&env, "Test Group"), &members);
+
+    env.mock_all_auths();
+    let desc = String::from_str(&env, "Steal");
+    client.add_expense(&group_id, &100i128, &intruder, &desc);
+}
