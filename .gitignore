@@ -4,3 +4,41 @@ target
 # Local settings
 .soroban
 .stellar
+
+# Node.js
+node_modules
+
+# Build artifacts
+dist
+build
+
+# Environment variables
+.env
+.env.local
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode
+.idea
+
+# Temporary files
+*.tmp
+*.temp
+
+# Testing artifacts
+coverage
+
+# Deployment
+.deploy
+
+# Other
+*.bak
+*.orig
+*.rej
